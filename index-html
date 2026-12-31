@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 ✨</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 20%, #24143d 0%, #0b091a 70%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(246,211,101,0.28);
+      border-radius: 28px;
+      padding: 28px 22px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #f6d365;
+      background: rgba(246,211,101,0.12);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    h1 {
+      font-size: 38px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff, #f6d365, #ff758c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .sub { color: #d6cde8; font-size: 15px; line-height: 1.7; margin-bottom: 20px; }
+    .cd {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .cd div {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 10px 4px;
+    }
+    .cd span { display: block; font-size: 20px; font-weight: 900; color: #f6d365; }
+    .cd small { font-size: 11px; color: #b5a9cf; }
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    button {
+      border: 0;
+      border-radius: 16px;
+      padding: 12px 8px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #0b091a;
+      background: linear-gradient(135deg, #f6d365, #ff758c);
+    }
+    .msg-box {
+      min-height: 76px;
+      background: rgba(0,0,0,0.28);
+      border: 1px dashed rgba(255,117,140,0.35);
+      border-radius: 18px;
+      padding: 14px;
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: #ffe3ea;
+      margin-bottom: 14px;
+    }
+    .audio-btn {
+      width: 100%;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">12 نوفمبر 2026 → 2027</div>
+    <h1>ليلة 2027 ✨</h1>
+    <p class="sub">بداية جديدة، وضحكة مكملة، وسنة أهدى وأحلى بإذن الله ❤️</p>
+
+    <div class="cd">
+      <div><span id="d">00</span><small>أيام</small></div>
+      <div><span id="h">00</span><small>ساعات</small></div>
+      <div><span id="m">00</span><small>دقائق</small></div>
+      <div><span id="s">00</span><small>ثواني</small></div>
+    </div>
+
+    <div class="actions">
+      <button type="button" onclick="showText('رسالة', 'كل سنة وإنتي منورة الدنيا. داخلين 2027 وإحنا مطمنين وسند لبعض في كل خطوة ❤️')">💌 رسالة</button>
+      <button type="button" onclick="showText('أمنية', 'راحة بال، ضحكة ما تفارقش الوش، وتوفيق في كل اللي جاي ✨')">⭐ أمنية</button>
+      <button type="button" onclick="showText('وعد', 'نفضل دايمًا أقرب لبعض، ونحقق في 2027 حاجات تفرح القلب 🎟️')">🤝 وعد</button>
+    </div>
+
+    <div class="msg-box" id="msgBox">دوسي على أي زرار فوق وشوفي المكتوب ✨</div>
+
+    <audio id="bgMusic" src="بحبك%20-%20تيم%20عمدة.mp3" loop preload="none"></audio>
+    <button class="audio-btn" type="button" id="musicBtn" onclick="toggleMusic()">تشغيل الأغنية 🎵</button>
+  </div>
+
+  <script>
+    const target = new Date("2027-01-01T00:00:00").getTime();
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById("d").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("h").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("m").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("s").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    }
+    setInterval(tick, 1000);
+    tick();
+
+    function showText(title, text) {
+      document.getElementById("msgBox").innerHTML = "<strong>" + title + ":</strong><br>" + text;
+    }
+
+    function toggleMusic() {
+      const audio = document.getElementById("bgMusic");
+      const btn = document.getElementById("musicBtn");
+      if (!audio) return;
+      audio.volume = 0.28;
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        btn.textContent = "إيقاف الأغنية 🔇";
+      } else {
+        audio.pause();
+        btn.textContent = "تشغيل الأغنية 🎵";
+      }
+    }
+  </script>
+</body>
+</html>
